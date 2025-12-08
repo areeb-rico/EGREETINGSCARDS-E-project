@@ -1,42 +1,63 @@
 ﻿@model User
 @{
-    ViewData["Title"] = "Login";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
 }
 
-<h1>Login</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+</head>
+<body>
+    <div class="greeting-card">
+        <div class="card-inner">
+            <div class="card-front">
+                <div class="form-content">
+                    <div class="card-header">
+                        <h1 class="welcome-title">Welcome Back</h1>
+                        <div class="welcome-subtitle">Sign in to your account</div>
+                    </div>
 
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-5">
+                    <form asp-action="Login" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
 
-            <h2 class="text-center mb-4">Login</h2>
+                        <!-- Email -->
+                        <div class="mb-4">
+                            <label asp-for="Email" class="form-label">
+                                <i class="fas fa-envelope"></i> Email Address
+                            </label>
+                            <div class="input-group-icon">
+                                <i class="fas fa-envelope"></i>
+                                <input asp-for="Email" type="email" class="form-control" placeholder="Enter your email" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
 
-            <form asp-action="Login" method="post">
+                        <!-- Password -->
+                        <div class="mb-4">
+                            <label asp-for="Password" class="form-label">
+                                <i class="fas fa-lock"></i> Password
+                            </label>
+                            <div class="input-group-icon">
+                                <i class="fas fa-lock"></i>
+                                <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" />
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger"></span>
+                        </div>
 
-                <!-- Email -->
-                <div class="mb-3">
-                    <label asp-for="Email" class="form-label"></label>
-                    <input asp-for="Email" type="email" class="form-control" placeholder="Enter your email" />
-                    <span asp-validation-for="Email" class="text-danger"></span>
+                        <!-- Submit -->
+                        <button type="submit" class="btn btn-login w-100">
+                            <i class="fas fa-sign-in-alt me-2"></i> Login to Your Account
+                        </button>
+                    </form>
+
+                    <div class="register-link">
+                        <p>Don't have an account? <a href="/Home/Register">Register here</a></p>
+                    </div>
                 </div>
-
-                <!-- Password -->
-                <div class="mb-3">
-                    <label asp-for="Password" class="form-label"></label>
-                    <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" />
-                    <span asp-validation-for="Password" class="text-danger"></span>
-                </div>
-
-                <!-- Submit -->
-                <button type="submit" class="btn btn-primary w-100">Login</button>
-
-            </form>
-
-            <p class="text-center mt-3">
-                Don't have an account? <a href="/User/Register">Register here</a>
-            </p>
-
+            </div>
         </div>
     </div>
-</div>
+</body>
+</html>

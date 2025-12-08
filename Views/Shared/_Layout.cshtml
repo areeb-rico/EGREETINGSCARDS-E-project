@@ -1,4 +1,5 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.AspNetCore.Http
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8">
@@ -73,26 +74,32 @@
                         <a class="nav-link" href="#contact">Contact</a>
                     </li>
                 </ul>
-                @* <span class="nav-item social-icons">
-                    <span class="fa-stack">
-                        <a href="#your-link">
-                            <i class="fas fa-circle fa-stack-2x"></i>
-                            <i class="fab fa-facebook-f fa-stack-1x"></i>
-                        </a>
-                    </span>
-                    <span class="fa-stack">
-                        <a href="#your-link">
-                            <i class="fas fa-circle fa-stack-2x"></i>
-                            <i class="fab fa-twitter fa-stack-1x"></i>
-                        </a>
-                    </span>
-                </span> *@
-                <div class="btn btn-success">
-                    <a class="nav-link text-white">Login</a>
-                </div>
-                <div class="btn btn-success  px-2">
-                    <a class="nav-link text-white">Register</a>
-                </div>
+                <ul class="navbar-nav ms-auto">
+                    @{
+                        var userId = Context.Session.GetString("UserId");
+                        var userName = Context.Session.GetString("UserName");
+                    }
+                    @if (string.IsNullOrEmpty(userId))
+                    {
+                        <li class="nav-item">
+                            <a class="btn btn-success me-2" href="/Home/Login">Login</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-outline-success" href="/Home/Register">Register</a>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <span class="navbar-text me-3">Hello, @userName</span>
+                        </li>
+                        <li class="nav-item">
+                            <form method="post" action="/Home/Logout" class="d-inline">
+                                <button type="submit" class="btn btn-danger">Logout</button>
+                            </form>
+                        </li>
+                    }
+                </ul>
             </div> <!-- end of navbar-collapse -->
         </div> <!-- end of container -->
     </nav> <!-- end of navbar -->

@@ -1,50 +1,348 @@
 ﻿@model User
 @{
-    ViewData["Title"] = "Register";
-    Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
 }
 
-<h1>Register</h1>
-<div class="container mt-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-
-            <h2 class="text-center mb-4">Register</h2>
-
-            <form asp-action="Register" method="post">
-
-                <!-- Username -->
-                <div class="mb-3">
-                    <label class="form-label">UserName</label>
-                    <input asp-for="UserName" class="form-control" placeholder="Enter your username" />
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Card Registration</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d4af37;
+            --secondary-color: #8b4513;
+            --accent-color: #b8860b;
+            --light-bg: #fffef5;
+            --card-shadow: 0 10px 30px rgba(139, 69, 19, 0.15);
+        }
+        
+        body {
+            background-color: #f9f5eb;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+            background-image: url('data:image/svg+xml;utf8,<svg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M0,0 L100,0 L100,100 L0,100 Z" fill="none" stroke="%23d4af37" stroke-width="0.5" stroke-dasharray="5,5"/></svg>');
+        }
+        
+        .greeting-card-container {
+            max-width: 500px;
+            margin: 40px auto;
+        }
+        
+        .card-envelope {
+            background: linear-gradient(145deg, #f7f0d4, #fffef5);
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 10px;
+        }
+        
+        .card-envelope:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--primary-color));
+        }
+        
+        .card-content {
+            background-color: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            position: relative;
+            border: 1px solid rgba(139, 69, 19, 0.1);
+        }
+        
+        .card-header {
+            text-align: center;
+            margin-bottom: 35px;
+            position: relative;
+        }
+        
+        .card-header h2 {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .card-header p {
+            color: var(--accent-color);
+            font-size: 1.1rem;
+            margin-bottom: 0;
+        }
+        
+        .card-header:after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            margin: 15px auto;
+            border-radius: 3px;
+        }
+        
+        .form-label {
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+        }
+        
+        .form-label i {
+            margin-right: 10px;
+            color: var(--primary-color);
+            width: 20px;
+        }
+        
+        .form-control {
+            border: 2px solid #e6e0c8;
+            border-radius: 10px;
+            padding: 12px 15px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background-color: #fffef9;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+            background-color: white;
+        }
+        
+        .form-control::placeholder {
+            color: #aaa;
+            font-style: italic;
+        }
+        
+        .input-group-icon {
+            position: relative;
+        }
+        
+        .input-group-icon .form-control {
+            padding-left: 45px;
+        }
+        
+        .input-group-icon i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--accent-color);
+            z-index: 10;
+        }
+        
+        .text-danger {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            padding-left: 5px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .text-danger i {
+            margin-right: 5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border: none;
+            border-radius: 10px;
+            padding: 14px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(139, 69, 19, 0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(139, 69, 19, 0.3);
+        }
+        
+        .card-decoration {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .decoration-1 {
+            top: 10px;
+            right: 10px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,10 Q70,30 90,50 Q70,70 50,90 Q30,70 10,50 Q30,30 50,10" fill="%238b4513"/></svg>');
+        }
+        
+        .decoration-2 {
+            bottom: 10px;
+            left: 10px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M20,50 Q30,20 50,20 Q70,20 80,50 Q70,80 50,80 Q30,80 20,50" fill="%23d4af37"/></svg>');
+        }
+        
+        .card-footer {
+            text-align: center;
+            margin-top: 25px;
+            color: var(--accent-color);
+            font-size: 0.9rem;
+        }
+        
+        .card-footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .card-footer a:hover {
+            text-decoration: underline;
+            color: var(--primary-color);
+        }
+        
+        .welcome-message {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-left: 4px solid var(--primary-color);
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            margin-bottom: 25px;
+            font-style: italic;
+            color: var(--secondary-color);
+        }
+        
+ 
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="greeting-card-container">
+        <div class="card-envelope">
+            <div class="card-decoration decoration-1"></div>
+            <div class="card-decoration decoration-2"></div>
+            
+            <div class="card-content">
+                <div class="card-header">
+                    <h2>Create Your Account</h2>
+                    <p>Join our community today</p>
                 </div>
-
-                <!-- Email -->
-                <div class="mb-3">
-                    <label class="form-label">Email</label>
-                    <input asp-for="Email" type="email" class="form-control" placeholder="Enter your email" />
-                    <span asp-validation-for="Email" class="text-danger"></span>
+                
+                <div class="welcome-message">
+                    <i class="fas fa-quote-left me-2"></i>
+                    Welcome! We're delighted to have you join us. Please fill in your details to create your account.
                 </div>
-
-                <!-- Phone -->
-                <div class="mb-3">
-                    <label class="form-label">PhoneNumber</label>
-                    <input asp-for="PhoneNumber" type="number" class="form-control" placeholder="Enter your phone number" />
-                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                
+                <form asp-action="Register" method="post">
+                    <!-- Username -->
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i> UserName
+                        </label>
+                        <div class="input-group-icon">
+                            <i class="fas fa-user"></i>
+                            <input asp-for="UserName" class="form-control" placeholder="Enter your username" />
+                        </div>
+                    </div>
+                    
+                    <!-- Email -->
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <div class="input-group-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="Enter your email" />
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger">
+                           Please enter a valid email address
+                        </span>
+                    </div>
+                    
+                    <!-- Phone -->
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-phone"></i> PhoneNumber
+                        </label>
+                        <div class="input-group-icon">
+                            <i class="fas fa-phone"></i>
+                            <input asp-for="PhoneNumber" type="number" class="form-control" placeholder="Enter your phone number" />
+                        </div>
+                        <span asp-validation-for="PhoneNumber" class="text-danger">
+                            Please enter a valid phone number
+                        </span>
+                    </div>
+                    
+                    <!-- Password -->
+                    <div class="mb-4">
+                        <label class="form-label">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <div class="input-group-icon">
+                            <i class="fas fa-lock"></i>
+                            <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" />
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger">
+                            Password must be at least 6 characters
+                        </span>
+                    </div>
+                    
+                    <!-- Submit -->
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="fas fa-user-plus me-2"></i> Register Now
+                    </button>
+                </form>
+                
+                <div class="card-footer">
+                    Already have an account? <a href="#">Sign In</a>
                 </div>
-
-                <!-- Password -->
-                <div class="mb-3">
-                    <label class="form-label">Password</label>
-                    <input asp-for="Password" type="password" class="form-control" placeholder="Enter your password" />
-                    <span asp-validation-for="Password" class="text-danger"></span>
-                </div>
-
-                <!-- Submit -->
-                <button type="submit" class="btn btn-primary w-100">Register</button>
-
-            </form>
-
+            </div>
         </div>
     </div>
-</div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('.form-control');
+            
+            inputs.forEach(input => {
+                // Add focus effect
+                input.addEventListener('focus', function() {
+                    this.parentElement.parentElement.classList.add('focused');
+                });
+                
+                input.addEventListener('blur', function() {
+                    this.parentElement.parentElement.classList.remove('focused');
+                });
+                
+                // Add input validation visual feedback
+                input.addEventListener('input', function() {
+                    if(this.value.trim() !== '') {
+                        this.classList.add('has-value');
+                    } else {
+                        this.classList.remove('has-value');
+                    }
+                });
+            });
+            
+            // Form submission animation
+            const form = document.querySelector('form');
+            form.addEventListener('submit', function(e) {
+                const btn = this.querySelector('button[type="submit"]');
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i> Creating Account...';
+                btn.disabled = true;
+            });
+        });
+    </script>
+</body>
+</html>

@@ -67,12 +67,25 @@ namespace EGREETINGSCARDS.Controllers
         }
 
 
-
-        public IActionResult Login()
+     
+      
+        public IActionResult Login(string email, string password)
         {
+            var user = _db.Users.FirstOrDefault(u => u.Email == email);
+            if(user!= null && BCrypt.Net.BCrypt.Verify(password, user.Password))
+                {
+                HttpContext.Session.SetString("UserId", user.Id.ToString());
+                HttpContext.Session.SetString("UserName", user.UserName);
+                return RedirectToAction("Index");
+            }
             return View();
         }
+        public IActionResult Logout()
+        {
+            HttpContext.Session.Clear();
+            return RedirectToAction("Login");
 
+        }
 
 
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]

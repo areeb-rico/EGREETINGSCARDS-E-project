@@ -8,5 +8,21 @@ namespace EGREETINGSCARDS.Controllers
         {
             return View();
         }
+        public IActionResult Managecards()
+        {
+            return View();
+        }
+        public IActionResult Manageusers()
+        {
+            return View();
+        }
+        public IActionResult Viewfeedback()
+        {
+            return View();
+        }
+        public IActionResult Managesubscription()
+        {
+            return View();
+        }
     }
 }

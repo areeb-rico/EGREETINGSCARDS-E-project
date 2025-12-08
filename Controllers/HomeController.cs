@@ -17,7 +17,7 @@ namespace EGREETINGSCARDS.Controllers
         {
             return View();
         }
-        public IActionResult About()
+        public IActionResult Terms()
         {
             return View();
         }

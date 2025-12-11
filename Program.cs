@@ -48,7 +48,7 @@ app.UseSession();
 
 app.UseAuthentication();
 app.UseAuthorization();
-// Prevent browser from caching HTML responses so Back button reloads and respects logged-out state.
+
 app.Use(async (context, next) =>
 {
     await next();

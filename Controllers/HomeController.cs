@@ -1,13 +1,13 @@
-using System.Diagnostics;
 using BCrypt.Net;
 using EGREETINGSCARDS.Database;
 using EGREETINGSCARDS.Models;
-
-
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Logging;
+using System.Diagnostics;
+using System.Security.Claims;
 
 namespace EGREETINGSCARDS.Controllers
 {
@@ -57,7 +57,9 @@ namespace EGREETINGSCARDS.Controllers
                 UserName = model.UserName,
                 Email = model.Email,
                 Password = BCrypt.Net.BCrypt.HashPassword(model.Password),
-                PhoneNumber = model.PhoneNumber
+                PhoneNumber = model.PhoneNumber,
+                Role = "User"
+              
 
 
             }; 
@@ -65,20 +67,30 @@ namespace EGREETINGSCARDS.Controllers
             _db.SaveChanges();
             return RedirectToAction("Login");
         }
-
-
-     
-      
+        [HttpGet]
+        public IActionResult Login() => View();
+        [HttpPost]
         public IActionResult Login(string email, string password)
         {
             var user = _db.Users.FirstOrDefault(u => u.Email == email);
-            if(user!= null && BCrypt.Net.BCrypt.Verify(password, user.Password))
-                {
+
+            if (user != null && BCrypt.Net.BCrypt.Verify(password, user.Password))
+            {
                 HttpContext.Session.SetString("UserId", user.Id.ToString());
-                HttpContext.Session.SetString("UserName", user.UserName);
-                return RedirectToAction("Index");
+                HttpContext.Session.SetString("UserName", user.UserName ?? "Unkown");
+                HttpContext.Session.SetString("Role",user.Role);
+
+                if (user.Role == "Admin") return RedirectToAction("Dashboard", "Admin");
+                return RedirectToAction("Index", "Home");
+
+
+
+
             }
+
             return View();
+            
+
         }
         public IActionResult Logout()
         {
